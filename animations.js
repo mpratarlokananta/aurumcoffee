@@ -19,7 +19,17 @@
     function cleanup() {
       if (cleaned) return;
       cleaned = true;
-      element.classList.remove('reveal', 'is-visible');
+      // Remove every reveal helper class. The direction/zoom variants carry
+      // their own transform rules, so leaving them behind keeps elements
+      // shifted or scaled forever (and makes the page overflow on phones).
+      element.classList.remove(
+        'reveal',
+        'is-visible',
+        'reveal-up',
+        'reveal-left',
+        'reveal-right',
+        'reveal-zoom'
+      );
       element.style.removeProperty('--reveal-delay');
     }
 
@@ -34,7 +44,13 @@
   // No IntersectionObserver (or reduced motion): show everything immediately.
   if (reduceMotion || !('IntersectionObserver' in window)) {
     targets.forEach(function (element) {
-      element.classList.remove('reveal');
+      element.classList.remove(
+        'reveal',
+        'reveal-up',
+        'reveal-left',
+        'reveal-right',
+        'reveal-zoom'
+      );
       element.style.removeProperty('--reveal-delay');
     });
     return;

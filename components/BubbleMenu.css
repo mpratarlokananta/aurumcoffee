@@ -283,3 +283,23 @@
     transform: scale(0.94);
   }
 }
+
+/* Short phones / landscape: keep all menu items reachable. */
+@media (max-width: 899px) and (max-height: 640px) {
+  .bubble-menu-items {
+    padding-top: 88px;
+    padding-bottom: 24px;
+    overflow-y: auto;
+  }
+
+  .bubble-menu-items .pill-list {
+    row-gap: 10px;
+  }
+
+  .bubble-menu-items .pill-link {
+    --pill-min-h: 56px;
+    min-height: 56px;
+    padding: 0.75rem 0;
+    font-size: clamp(1.05rem, 4vw, 1.6rem);
+  }
+}

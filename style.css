@@ -7,6 +7,9 @@ body{
 html{
     scroll-behavior: smooth;
     scroll-padding-top: 100px;
+    /* Contain the off-screen start position of slide-in reveals so they
+       never widen the page (which makes mobile browsers zoom out). */
+    overflow-x: hidden;
 }
 
 .container1{
@@ -114,6 +117,9 @@ html{
     background-color: #E8DCC8;
     min-height: 100vh;
     padding: 80px 60px;
+    /* The slide-in reveals start ±50px outside this section; clip them
+       instead of letting them create horizontal overflow. */
+    overflow: hidden;
 }
 
 .container2 {
@@ -324,15 +330,19 @@ html{
     will-change: opacity, transform;
 }
 
-.js-anim .reveal-left{
+/* Variant transforms must require the `.reveal` class. Without it, the
+   leftover variant class would keep applying long after the reveal has
+   finished (animations.js removes `.reveal`), shifting/scaling elements
+   permanently and causing horizontal overflow on mobile. */
+.js-anim .reveal.reveal-left{
     transform: translate3d(-50px, 0, 0);
 }
 
-.js-anim .reveal-right{
+.js-anim .reveal.reveal-right{
     transform: translate3d(50px, 0, 0);
 }
 
-.js-anim .reveal-zoom{
+.js-anim .reveal.reveal-zoom{
     transform: scale(0.92);
 }
 
