@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AURUM COFFE | COMPANY PROFILE</title>
+    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="components/BubbleMenu.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Tailwind CSS (Play CDN). Preflight is off so the existing design is untouched. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: { preflight: false },
+            theme: {
+                extend: {
+                    colors: {
+                        foreground: '#211a14',
+                        muted: { DEFAULT: '#8a7a68', foreground: '#8a7a68' },
+                        secondary: '#E8DCC8'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- React + animation/icon libs from CDN; JSX is precompiled to plain .js by build.js -->
+    <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/lucide-react@0.468.0/dist/umd/lucide-react.js"></script>
+    <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+</head>
+<body>
+    <header>
+        <!-- React mounts <BubbleMenu /> here (replaces the old navbar) -->
+        <div id="bubble-menu-root"></div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-konten">
+            <!-- Bagian Teks -->
+            <div class="konten1">
+                <span class="awaken">Awaken your sense</span>
+
+                <p>
+                    Premium coffee from the world's finest plantations,
+                    roasted to order and delivered fresh to your door.
+                </p>
+
+                <a href="#beans" class="order">
+                    ORDER NOW
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="story" class="story-section">
+        <div class="container2">
+            <h2 class="story-title">Story Our Coffe Shop</h2>
+            <div class="konten-story1">
+                <img src="gambar/gambar2.jpg" alt="">
+            </div>
+            <div class="konten-story2">
+                <h2>Aurum Coffe Shop</h2>
+                
+
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel doloribus reprehenderit, voluptatibus aperiam, fuga voluptatum rem laudantium ea soluta consequuntur quo molestiae inventore facere eum eveniet consequatur commodi maiores repudiandae officiis similique fugit mollitia corrupti ipsam. Aspernatur laborum placeat dolor ab. Aspernatur sit necessitatibus, odio laborum repellendus vero dolorum quaerat doloremque ut harum facere culpa laudantium reiciendis ex eum soluta enim, blanditiis, nihil sapiente asperiores exercitationem magnam? Mollitia similique non nisi. Ad neque assumenda temporibus praesentium deserunt, similique libero excepturi soluta nostrum delectus, est fugiat. Perspiciatis eaque consectetur illo quibusdam iste qui repellendus doloremque repellat inventore. Corporis explicabo similique illum?</p>
+        
+                
+            </div>
+        </div>
+    </section>
+
+    <section id="beans" class="beans-section">
+        <div class="beans-konten">
+            <div class="beans1">
+                <h2 class="beans-title">Our Coffee</h2>
+
+                <!-- React mounts <CardStack /> here -->
+                <div id="beans-card-stack" class="beans-card-stack-mount"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="kontak-kami">
+        <div class="kontak-inner">
+            <h2 class="KONTAK">Kontak Kami</h2>
+            <p class="kontak-subtitle">Terhubung dengan kami dan temukan cerita di balik setiap cangkir Aurum.</p>
+
+            <div class="kontak-links">
+                <a class="kontak-card" href="https://instagram.com/aurumcoffe" target="_blank" rel="noopener noreferrer" aria-label="Instagram Aurum Coffe">
+                    <i class="bi bi-instagram" aria-hidden="true"></i>
+                    <span class="kontak-card-label">Instagram</span>
+                    <span class="kontak-card-handle">@aurumcoffe</span>
+                </a>
+
+                <a class="kontak-card" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Aurum Coffe">
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    <span class="kontak-card-label">WhatsApp</span>
+                    <span class="kontak-card-handle">+62 812-3456-7890</span>
+                </a>
+
+                <a class="kontak-card" href="https://tiktok.com/@aurumcoffe" target="_blank" rel="noopener noreferrer" aria-label="TikTok Aurum Coffe">
+                    <i class="bi bi-tiktok" aria-hidden="true"></i>
+                    <span class="kontak-card-label">TikTok</span>
+                    <span class="kontak-card-handle">@aurumcoffe</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Precompiled scripts: component first, then the mount script -->
+    <script src="components/BubbleMenu.js"></script>
+    <script src="components/bubble-menu-app.js"></script>
+    <script src="components/ui/card-stack.js"></script>
+    <script src="components/card-stack-app.js"></script>
+</body>
+</html>
