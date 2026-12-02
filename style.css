@@ -1,6 +1,12 @@
 body{
     padding: 0;
     margin: 0;
+    overflow-x: hidden;
+}
+
+html{
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 .container1{
@@ -97,6 +103,7 @@ body{
 
 .order:hover{
     background-color: goldenrod;
+    transform: translateY(-3px);
 }
 
 .story-section{
@@ -124,7 +131,8 @@ body{
 .konten-story1{
     margin-right: 70px;
     grid-column: 1;
-    
+    overflow: hidden;
+    border-radius: 12px;
 }
 
 .konten-story1 img {
@@ -132,6 +140,11 @@ body{
     height: 450px;
     object-fit: cover;
     border-radius: 12px;
+    transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.konten-story1:hover img {
+    transform: scale(1.05);
 }
 .konten-story2{
     border-radius: 12px;
@@ -252,11 +265,12 @@ body{
 .kontak-card i{
     font-size: 48px;
     color: #C18A50;
-    transition: color 0.3s ease;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .kontak-card:hover i{
     color: #ffffff;
+    transform: scale(1.12) rotate(-6deg);
 }
 
 .kontak-card-label{
@@ -290,3 +304,52 @@ body{
 }
 
 
+
+/* ============================================================
+   Scroll-reveal animations
+   html.js-anim is added by an inline script in the head, so
+   content stays visible when JavaScript is disabled.
+   ============================================================ */
+.js-anim .reveal{
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+    transition:
+        opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.js-anim .reveal-left{
+    transform: translate3d(-50px, 0, 0);
+}
+
+.js-anim .reveal-right{
+    transform: translate3d(50px, 0, 0);
+}
+
+.js-anim .reveal-zoom{
+    transform: scale(0.92);
+}
+
+.js-anim .reveal.is-visible{
+    opacity: 1;
+    transform: none;
+}
+
+/* Hero content is already in view on load, so let it fade in right away */
+.hero .reveal{
+    transition-duration: 0.9s;
+}
+
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+
+    .js-anim .reveal{
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

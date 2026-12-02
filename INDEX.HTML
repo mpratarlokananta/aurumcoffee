@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Enables scroll-reveal styles only when JS is available -->
+    <script>document.documentElement.classList.add('js-anim');</script>
+
     <title>AURUM COFFE | COMPANY PROFILE</title>
     <link rel="stylesheet" href="">
     <link rel="stylesheet" href="style.css">
@@ -43,14 +46,14 @@
         <div class="hero-konten">
             <!-- Bagian Teks -->
             <div class="konten1">
-                <span class="awaken">Awaken your sense</span>
+                <span class="awaken reveal reveal-up" style="--reveal-delay: 0ms">Awaken your sense</span>
 
-                <p>
+                <p class="reveal reveal-up" style="--reveal-delay: 150ms">
                     Premium coffee from the world's finest plantations,
                     roasted to order and delivered fresh to your door.
                 </p>
 
-                <a href="#beans" class="order">
+                <a href="#beans" class="order reveal reveal-up" style="--reveal-delay: 300ms">
                     ORDER NOW
                 </a>
             </div>
@@ -59,11 +62,11 @@
 
     <section id="story" class="story-section">
         <div class="container2">
-            <h2 class="story-title">Story Our Coffe Shop</h2>
-            <div class="konten-story1">
+            <h2 class="story-title reveal reveal-up">Story Our Coffe Shop</h2>
+            <div class="konten-story1 reveal reveal-left">
                 <img src="gambar/gambar2.jpg" alt="">
             </div>
-            <div class="konten-story2">
+            <div class="konten-story2 reveal reveal-right" style="--reveal-delay: 150ms">
                 <h2>Aurum Coffe Shop</h2>
                 
 
@@ -77,33 +80,33 @@
     <section id="beans" class="beans-section">
         <div class="beans-konten">
             <div class="beans1">
-                <h2 class="beans-title">Our Coffee</h2>
+                <h2 class="beans-title reveal reveal-up">Our Coffee</h2>
 
                 <!-- React mounts <CardStack /> here -->
-                <div id="beans-card-stack" class="beans-card-stack-mount"></div>
+                <div id="beans-card-stack" class="beans-card-stack-mount reveal reveal-zoom" style="--reveal-delay: 150ms"></div>
             </div>
         </div>
     </section>
 
     <section id="contact" class="kontak-kami">
         <div class="kontak-inner">
-            <h2 class="KONTAK">Kontak Kami</h2>
-            <p class="kontak-subtitle">Terhubung dengan kami dan temukan cerita di balik setiap cangkir Aurum.</p>
+            <h2 class="KONTAK reveal reveal-up">Kontak Kami</h2>
+            <p class="kontak-subtitle reveal reveal-up" style="--reveal-delay: 120ms">Terhubung dengan kami dan temukan cerita di balik setiap cangkir Aurum.</p>
 
             <div class="kontak-links">
-                <a class="kontak-card" href="https://instagram.com/aurumcoffe" target="_blank" rel="noopener noreferrer" aria-label="Instagram Aurum Coffe">
+                <a class="kontak-card reveal reveal-zoom" href="https://instagram.com/aurumcoffe" target="_blank" rel="noopener noreferrer" aria-label="Instagram Aurum Coffe">
                     <i class="bi bi-instagram" aria-hidden="true"></i>
                     <span class="kontak-card-label">Instagram</span>
                     <span class="kontak-card-handle">@aurumcoffe</span>
                 </a>
 
-                <a class="kontak-card" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Aurum Coffe">
+                <a class="kontak-card reveal reveal-zoom" style="--reveal-delay: 120ms" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Aurum Coffe">
                     <i class="bi bi-whatsapp" aria-hidden="true"></i>
                     <span class="kontak-card-label">WhatsApp</span>
                     <span class="kontak-card-handle">+62 812-3456-7890</span>
                 </a>
 
-                <a class="kontak-card" href="https://tiktok.com/@aurumcoffe" target="_blank" rel="noopener noreferrer" aria-label="TikTok Aurum Coffe">
+                <a class="kontak-card reveal reveal-zoom" style="--reveal-delay: 240ms" href="https://tiktok.com/@aurumcoffe" target="_blank" rel="noopener noreferrer" aria-label="TikTok Aurum Coffe">
                     <i class="bi bi-tiktok" aria-hidden="true"></i>
                     <span class="kontak-card-label">TikTok</span>
                     <span class="kontak-card-handle">@aurumcoffe</span>
@@ -117,5 +120,6 @@
     <script src="components/bubble-menu-app.js"></script>
     <script src="components/ui/card-stack.js"></script>
     <script src="components/card-stack-app.js"></script>
+    <script src="animations.js"></script>
 </body>
 </html>
