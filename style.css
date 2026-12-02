@@ -52,15 +52,19 @@ html{
 }
 
 .hero{
+    --hero-bg-position: center;
     background-image: url(gambar/gambar1.png);
     min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
     padding: 25px;
     width: 100%;
     background-color: #211a14;
     position: relative;
     background-size: cover;
-    background-position: center;
+    background-position: var(--hero-bg-position);
     background-repeat: no-repeat;
+    background-attachment: scroll;
 }
 .hero-konten {
     display: flex;
@@ -351,5 +355,291 @@ html{
         opacity: 1;
         transform: none;
         transition: none;
+    }
+}
+
+/* ============================================================
+   Responsive layout — tablet & mobile
+   ============================================================ */
+.hero,
+.kontak-kami{
+    box-sizing: border-box;
+}
+
+/* ---------- Tablet (<= 1024px) ---------- */
+@media (max-width: 1024px){
+    .hero{
+        --hero-bg-position: center 42%;
+    }
+
+    .hero-konten{
+        padding-top: 160px;
+    }
+
+    .konten1{
+        width: 65%;
+    }
+
+    .konten1 span{
+        font-size: 56px;
+        line-height: 1.05;
+        display: block;
+    }
+
+    .story-section{
+        min-height: auto;
+        padding: 70px 40px;
+    }
+
+    .container2{
+        gap: 30px;
+    }
+
+    .story-title{
+        font-size: 64px;
+        line-height: 1.05;
+    }
+
+    .konten-story1{
+        margin-right: 0;
+    }
+
+    .konten-story1 img{
+        height: 380px;
+    }
+
+    .konten-story2{
+        padding: 18px 20px;
+    }
+
+    .konten-story2 p{
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .beans-title{
+        height: auto;
+        margin: 0 0 20px;
+        font-size: 56px;
+        line-height: 1.05;
+    }
+
+    .KONTAK{
+        font-size: 56px;
+    }
+}
+
+/* ---------- Mobile (<= 768px) ---------- */
+@media (max-width: 768px){
+    .hero{
+        --hero-bg-position: center 36%;
+        min-height: 100vh;
+        min-height: 100svh;
+        min-height: 100dvh;
+        padding: 20px;
+    }
+
+    .hero-konten{
+        padding-top: 145px;
+        align-items: flex-start;
+    }
+
+    .konten1{
+        width: 100%;
+    }
+
+    .konten1 span{
+        font-size: 44px;
+        line-height: 1.08;
+    }
+
+    .konten1 p{
+        max-width: 100%;
+        font-size: 16px;
+        line-height: 1.6;
+        margin: 16px 0 24px;
+    }
+
+    .order{
+        padding: 13px 26px;
+        font-size: 15px;
+    }
+
+    .story-section{
+        min-height: auto;
+        padding: 50px 20px;
+    }
+
+    .container2{
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .story-title{
+        grid-column: 1;
+        font-size: 40px;
+        line-height: 1.1;
+        margin: 0 0 8px;
+    }
+
+    .konten-story1{
+        grid-column: 1;
+        margin-right: 0;
+    }
+
+    .konten-story1 img{
+        height: 280px;
+    }
+
+    .konten-story2{
+        grid-column: 1;
+        padding: 20px;
+    }
+
+    .konten-story2 h2{
+        margin-top: 0;
+        font-size: 22px;
+    }
+
+    .konten-story2 p{
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    .beans-section{
+        padding: 40px 20px 60px;
+    }
+
+    .beans1{
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .beans-title{
+        grid-column: 1;
+        font-size: 40px;
+        line-height: 1.1;
+        margin: 0 0 20px;
+    }
+
+    .beans-card-stack-mount{
+        grid-column: 1;
+    }
+
+    .kontak-kami{
+        padding: 50px 20px;
+    }
+
+    .KONTAK{
+        font-size: 40px;
+        line-height: 1.1;
+    }
+
+    .kontak-subtitle{
+        font-size: 15px;
+    }
+
+    .kontak-links{
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .kontak-card{
+        padding: 24px 20px;
+    }
+}
+
+/* ---------- Small phones (<= 480px) ---------- */
+@media (max-width: 480px){
+    .hero{
+        --hero-bg-position: center 32%;
+    }
+
+    .hero-konten{
+        padding-top: 130px;
+    }
+
+    .konten1 span{
+        font-size: 36px;
+    }
+
+    .konten1 p{
+        font-size: 15px;
+    }
+
+    .story-title{
+        font-size: 32px;
+    }
+
+    .konten-story1 img{
+        height: 220px;
+    }
+
+    .konten-story2{
+        padding: 16px;
+    }
+
+    .beans-title{
+        font-size: 32px;
+    }
+
+    .KONTAK{
+        font-size: 32px;
+    }
+
+    .kontak-card{
+        padding: 20px 16px;
+    }
+
+    .kontak-card-label{
+        font-size: 19px;
+    }
+
+    .kontak-card i{
+        font-size: 40px;
+    }
+}
+
+/* ---------- Short landscape screens ---------- */
+@media (max-height: 500px) and (orientation: landscape){
+    .hero{
+        --hero-bg-position: center;
+        min-height: auto;
+        padding-bottom: 60px;
+    }
+
+    .hero-konten{
+        padding-top: 110px;
+    }
+}
+
+/* ---------- Portrait tablets (769px - 900px) ---------- */
+@media (min-width: 769px) and (max-width: 900px){
+    .konten1{
+        width: 75%;
+    }
+
+    .container2{
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .story-title{
+        grid-column: 1;
+        font-size: 52px;
+        margin: 0 0 8px;
+    }
+
+    .konten-story1{
+        grid-column: 1;
+    }
+
+    .konten-story1 img{
+        height: 340px;
+    }
+
+    .konten-story2{
+        grid-column: 1;
     }
 }
